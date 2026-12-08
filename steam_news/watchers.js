@@ -228,7 +228,7 @@ function getSender(data, baseEmbeds, query)
 		
 		return Promise.allSettled(newsToSend.map(embed => {
 			return channel.send(roleId
-				? { content: `<@&${roleId}>`, embeds: [embed] }
+				? { content: roleId === guildId ? "@everyone" : `<@&${roleId}>`, embeds: [embed] }
 				: { embeds: [embed] },
 				true,
 			).then(embed.yt ? () => channel.send(embed.yt) : Function.noop)
