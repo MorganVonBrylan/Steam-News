@@ -1,5 +1,6 @@
 
 import "./utils/prototypes.js";
+import "./utils/error.js";
 import authFile from "./auth.json" with { type: "json" };
 /**
  * @type {{
@@ -36,6 +37,7 @@ import {
 	Client,
 	GatewayIntentBits, Partials,
 	ActivityType,
+	ThreadChannel,
 } from "discord.js";
 
 export const client = new Client({
@@ -53,11 +55,19 @@ export const client = new Client({
 	shards: "auto",
 });
 export default client;
+export var master;
+export var myself;
 
 export const clientLoggedIn = new Promise(r => client.once("shardReady", () => r(client)));
 
-export var master;
-export var myself;
+
+if(!Object.hasOwn(ThreadChannel.prototype, "nsfw"))
+{
+	Object.defineProperty(ThreadChannel.prototype, "nsfw", {
+		get: function() { return this.parent?.nsfw; },
+	});
+}
+
 
 client.once("shardReady", () => myself = client.user);
 client.on("clientReady", async () => {

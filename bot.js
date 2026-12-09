@@ -6,14 +6,6 @@ import { postCommands } from "./botLists.js";
 
 import initCommands from "@brylan/djs-commands";
 import { applyTranslations } from "./localization/index.js";
-import { ThreadChannel } from "discord.js";
-
-if(!Object.hasOwn(ThreadChannel.prototype, "nsfw"))
-{
-	Object.defineProperty(ThreadChannel.prototype, "nsfw", {
-		get: function() { return this.parent?.nsfw; },
-	});
-}
 
 import { commandRegistrationError } from "./utils/error.js";
 
