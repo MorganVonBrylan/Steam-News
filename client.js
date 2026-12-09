@@ -1,4 +1,5 @@
 
+import "./utils/prototypes.js";
 import authFile from "./auth.json" with { type: "json" };
 /**
  * @type {{

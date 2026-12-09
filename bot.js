@@ -4,8 +4,6 @@ import { premiumEnabled } from "./steam_news/VIPs.js";
 import { scheduleChecks } from "./steam_news/watchers_schedulers.js";
 import { postCommands } from "./botLists.js";
 
-import "./utils/prototypes.js";
-
 import initCommands from "@brylan/djs-commands";
 import { applyTranslations } from "./localization/index.js";
 import { ThreadChannel } from "discord.js";
