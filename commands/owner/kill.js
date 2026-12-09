@@ -1,5 +1,5 @@
 
-import { client } from "../../bot.js";
+import client from "../../client.js";
 
 export const description = "KILLS THE BOT — KILL IT, KILL IT! IT'S GOTTEN ROGUE!";
 export function run(inter)

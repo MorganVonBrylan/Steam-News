@@ -1,6 +1,6 @@
 
 import { WATCH_LIMIT, WATCH_VOTE_BONUS } from "../steam_news/limits.js";
-import { auth, myself, master } from "../bot.js";
+import { auth, myself, master } from "../client.js";
 const {
 	donate: DONATE_LINK,
 	supportServer: SUPPORT_SERVER = "*(no support server invite set)*",

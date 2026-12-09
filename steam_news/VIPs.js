@@ -1,5 +1,6 @@
 
-import { client, auth, sendToMaster } from "../bot.js";
+import client, { auth, sendToMaster } from "../client.js";
+import { scheduleChecks } from "./watchers_schedulers.js";
 
 import db, { stmts } from "./db.js";
 const { getLastVote, insertLastVote, updateLastVote } = stmts;
@@ -147,7 +148,7 @@ if(premiumEnabled)
 				chameleonGuilds.add(guildId);
 		}
 		console.log(`Entitlements loaded in ${((Date.now()-start) / 1000).toFixed(1)}s`);
-		import("./watchers.js").then(({scheduleChecks}) => scheduleChecks());
+		scheduleChecks();
 	});
 
 	client.on("entitlementCreate", async ({skuId, userId, guildId}) => {

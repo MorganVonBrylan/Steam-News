@@ -1,4 +1,6 @@
 
+import { REQUIRED_PERMS, REQUIRED_THREAD_PERMS } from "./embeds.js";
+import { Webhook } from "../commands/premium/chameleon/~webhook.js";
 /** @import { BaseGuildTextChannel, AnyThreadChannel, GuildTextThreadManager } from "discord.js" */
 
 /**
@@ -17,4 +19,16 @@ export async function fetchThreads(channel)
 	/** @type {Awaited<ReturnType<GuildTextThreadManager['fetchActive']>>} */
 	const { threads } = await channel.threads.fetchActive(false);
 	return Array.from(threads.keys());
+}
+
+/**
+ * Check if the bot can send message to a channel.
+ * @param {?Webhook|BaseGuildTextChannel} channel 
+ * @returns {Promise<boolean>}
+ */
+export async function canWriteIn(channel)
+{
+	return channel instanceof Webhook
+		|| channel?.permissionsFor(await channel.guild.members.fetchMe())
+		.has(channel.isThread() ? REQUIRED_THREAD_PERMS : REQUIRED_PERMS);
 }

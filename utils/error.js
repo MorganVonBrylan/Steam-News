@@ -2,7 +2,7 @@
 global.error = error;
 process.on("unhandledRejection", error);
 
-import { sendToMaster } from "../bot.js";
+import { sendToMaster } from "../client.js";
 import { DiscordAPIError } from "discord.js";
 import TopGGAPIError from "@top-gg/sdk/dist/utils/ApiError.js";
 

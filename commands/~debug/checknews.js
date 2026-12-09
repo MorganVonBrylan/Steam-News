@@ -1,5 +1,5 @@
 
-import { checkForNews } from "../../steam_news/watchers.js";
+import { checkForNews } from "../../steam_news/watchers_schedulers.js";
 
 export const description = "Forces checking the news";
 export function run(inter)

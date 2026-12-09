@@ -1,5 +1,5 @@
 
-import importJSON from "../utils/importJSON.function.js";
+import auth from "../auth.json" with { type: "json" };
 import { parseStringPromise as parseXML } from "xml2js";
 
 const STEAM_BASE_URL = "https://steamcommunity.com/";
@@ -32,6 +32,11 @@ export const STEAM_ICON = "https://steamcdn-a.akamaihd.net/steamcommunity/public
  * @typedef {{ids:number[], notes:?string}} ContentDescriptors
  * @typedef {BasicDetails & { price_overview:PriceOverview, packages?:number[], package_groups:object[], developers?:string[], publishers:string[], demos?:{appid:number,description:string}, platforms:Platforms, metacritic?:{score:number,url:string}, categories?:Category[], genres?:Category[], screenshots?:{id:number,path_thumbnail:SteamImage,path_full:SteamImage}[], movies?:object[], recommendations?:{total:number}, achievements:{total:number,highlighted:Achievement[]}, release_date:{coming_soon:boolean,date:string}, content_descriptors:ContentDescriptors }} AppDetails
  */
+
+
+export function timestamp(rssDate) {
+	return new Date(rssDate).getTime() / 1000;
+}
 
 
 export class HTTPError extends Error {
@@ -300,8 +305,7 @@ async function fetchBanner(appid)
 // 1) Does not have images for all games
 // 2) Is not guaranteed to have the offical icon first or highest rated
 // But it is (probably) better than nothing in the absence of an official API for game icons
-const { steamGridDB } = importJSON("auth.json");
-const sgdbAuth = steamGridDB ? `Bearer ${steamGridDB}` : null;
+const sgdbAuth = auth.steamGridDB ? `Bearer ${auth.steamGridDB}` : null;
 function sgdb(path) {
 	return fetch(`https://www.steamgriddb.com/api/v2/${path}`, { headers: { Authorization: sgdbAuth } });
 }
@@ -594,10 +598,7 @@ const getGroupPostImage = Object.freeze({
 
 
 
-/**
- * Replace the query functions with mock ones, for testing purposes.
- */
-export async function enableMocks()
+if(auth.debug && auth.enableMocks)
 {
 	const mocks = await import("./api_mocks.js");
 	query = mocks.query;

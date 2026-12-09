@@ -1,6 +1,6 @@
 
-import importJSON from "./utils/importJSON.function.js";
-export const { topGG, dbl, webhookPort = +process.env.SERVER_PORT } = importJSON("auth.json");
+import client, { clientLoggedIn, auth } from "./client.js";
+export const { topGG, dbl, webhookPort = +process.env.SERVER_PORT } = auth;
 
 import { Api } from "@top-gg/sdk";
 import DblApi from "./dblApi.js";
@@ -9,6 +9,7 @@ import { createServer } from "node:http";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import getRawBody from "raw-body";
 
+import { addVoter } from "./steam_news/VIPs.js";
 import { commands } from "@brylan/djs-commands";
 const excludeCommands = ["owner", "unwatch", "steam-unwatch"];
 
@@ -18,13 +19,13 @@ const BAD_REQUEST = 400, WRONG_METHOD = 405, UNSUPPORTED_TYPE = 415,
 	UNAUTHORIZED = 401, FORBIDDEN = 403,
 	NOT_FOUND = 404, OK = 200;
 
-import { clientLoggedIn, client } from "./bot.js";
 import { addDBLVoter } from "./steam_news/VIPs.js";
 const topggApi = topGG?.token ? new Api(topGG.token) : null;
 const dblApi = dbl?.token ? new DblApi(await clientLoggedIn, dbl.token) : null;
 
 export const voteURL = locale => voteURLs[locale] || voteURLs.default;
 
+/** Post the command list to Top.gg and DiscordBotList */
 export async function postCommands()
 {
 	const dblCommands = Object.values(commands)
@@ -39,6 +40,7 @@ export async function postCommands()
 		.catch(error);
 }
 
+/** Start the service that posts stats to Top.gg and DBL, and their webhooks */
 export async function setup()
 {
 	process.on("uncaughtException", error);
@@ -90,7 +92,6 @@ export async function setup()
 			if(!secret)
 				throw new Error("Missing Top.gg webhook secret");
 
-			const { addVoter } = await import("./steam_news/VIPs.js");
 			endpoints[endpoint] = async (req, res) => {
 				const rawBody = await getRawBody(req, { encoding: "utf-8" });
 				const err = await verifySignature(req.headers, rawBody, secret);

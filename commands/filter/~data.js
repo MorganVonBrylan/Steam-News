@@ -1,5 +1,5 @@
 
-import auth from "../../auth.json" with { type: "json" };
+import { auth } from "../../client.js";
 export const dbl_url = auth.dbl?.uri
 	? `https://discordbotlist.com/bots/${auth.dbl.uri}`
 	: null;

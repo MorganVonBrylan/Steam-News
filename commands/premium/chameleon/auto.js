@@ -16,7 +16,7 @@ const MANAGE_WEBHOOKS = PERMISSIONS.ManageWebhooks;
 import { FieldList } from "../../../utils/embeds.js";
 import paginate from "../../../utils/paginate.js";
 
-import { client } from "../../../bot.js";
+import client from "../../../client.js";
 import { mention as mentionCommand } from "../../../utils/commands.js";
 
 const STEAMNEWS_ICON = await fetchImage(client.user.avatarURL()).catch(error);
