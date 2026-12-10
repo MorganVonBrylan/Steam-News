@@ -90,7 +90,7 @@ export function error(err)
 		throw err;
 	
 	if(err instanceof DOMException // Discord.js failing some random call
-		|| err instanceof TopGGAPIError && err.response.statusCode === 429 // occasional Top.gg bug
+		|| err instanceof TopGGAPIError && err.response.status === 429 // occasional Top.gg bug
 	)
 		return;
 
@@ -99,7 +99,7 @@ export function error(err)
 	const { message } = err;
 	const treatment = specialTreatment({ message,
 		code: err.code || err.cause?.code,
-		status: err instanceof TopGGAPIError ? err.response?.statusCode
+		status: err instanceof TopGGAPIError ? err.response.status
 			: (err.httpStatus || err.status || err.response?.status || err.code),
 	});
 	if(treatment === IGNORE) return;
@@ -125,7 +125,17 @@ export function error(err)
 			log("data:", err.requestBody?.json?.data);
 		}
 		else
+		{
 			msg += `\nMessage : ${message}`;
+			if(err instanceof TopGGAPIError)
+			{
+				const { response, response: {headers} } = err;
+				(headers.get("content-type").match(/^application\/(problem\+)?json/)
+					? response.json()
+					: response.text()
+				).then(log);
+			}
+		}
 	}
 	else
 		msg += `\n${err}`;
