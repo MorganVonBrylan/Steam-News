@@ -22,6 +22,7 @@ import {
 } from "./db_api.js";
 
 import { WATCH_LIMIT, WATCH_VOTE_BONUS } from "./limits.js";
+import { price as toPriceEmbed } from "./toEmbed.function.js";
 
 
 /**
