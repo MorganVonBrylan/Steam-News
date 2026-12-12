@@ -19,6 +19,8 @@ import authFile from "./auth.json" with { type: "json" };
  */
 export const auth = authFile;
 
+/** @import {User} from "discord.js" */
+
 process.env.BACKUP_SCHEDULE ??= auth.backups ?? "weekly";
 if(auth.debug)
 {
@@ -55,7 +57,9 @@ export const client = new Client({
 	shards: "auto",
 });
 export default client;
+/** @type {User} */
 export var master;
+/** @type {User} */
 export var myself;
 
 export const clientLoggedIn = new Promise(r => client.once("shardReady", () => r(client)));
@@ -72,8 +76,7 @@ if(!Object.hasOwn(ThreadChannel.prototype, "nsfw"))
 client.once("shardReady", () => myself = client.user);
 client.on("clientReady", async () => {
 	console.log(`Running as ${client.user.tag}!`);
-	const { members } = await client.guilds.fetch(auth.adminServer);
-	master = (await members.fetch(auth.master)).user;
+	master = await client.users.fetch(auth.master);
 });
 
 export async function sendToMaster(msg, onError = error)
@@ -84,8 +87,7 @@ export async function sendToMaster(msg, onError = error)
 		.catch(onError));
 	else
 	{
-		if(!master)
-			master = await client.users.fetch(auth.master);
+		master ??= await client.users.fetch(auth.master);
 		master.send(msg).catch(onError);
 	}
 }
