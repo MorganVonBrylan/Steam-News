@@ -40,6 +40,7 @@ export function timestamp(rssDate) {
 
 
 export class HTTPError extends Error {
+	/** @param {Response} fetch response */
 	constructor({url, status, statusText}) {
 		super(`Query ended with code ${status}`);
 		this.url = url;
