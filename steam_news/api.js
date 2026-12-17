@@ -43,8 +43,8 @@ export class HTTPError extends Error {
 	constructor({url, status, statusText}) {
 		super(`Query ended with code ${status}`);
 		this.url = url;
-		this.code = status;
-		this.status = statusText;
+		this.status = status;
+		this.statusText = statusText;
 	}
 }
 
