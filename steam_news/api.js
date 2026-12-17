@@ -43,8 +43,17 @@ export class HTTPError extends Error {
 	constructor({url, status, statusText}) {
 		super(`Query ended with code ${status}`);
 		this.url = url;
-		this.status = status;
-		this.statusText = statusText;
+		if(status === 500 && url.startsWith(BASE_PRICE_URL))
+		{
+			// yes, it *is* dumb that the server just crashes instead of just giving a 414
+			this.status = 414;
+			this.statusText = "Request URI too long";
+		}
+		else
+		{
+			this.status = status;
+			this.statusText = statusText;
+		}
 	}
 }
 
