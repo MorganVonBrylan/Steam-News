@@ -158,6 +158,17 @@ function getSender(data, baseEmbeds, query)
 {
 	const { serverToLang, toEmbeds } = data;
 	const nNews = baseEmbeds.length;
+
+	// TEMPORARY
+    if(nNews > 1) (async function sendDebugInfoWithoutCrashingTheBot() {
+		if(baseEmbeds[0].title !== baseEmbeds[1].title) return;
+        const [{ appid, author = {} }] = baseEmbeds;
+        console.log(`${nNews} news for ${author.name}:`);
+        for(const {title} of baseEmbeds) console.log(title);
+        sendToMaster({files:[{name: `${author.name}.xml`,attachment:`https://store.steampowered.com/feeds/news/app/${appid}`}]});
+    })().catch(error);
+
+
 	const { footer: { iconURL } } = baseEmbeds[0];
 	/** @type {{[language:string]: typeof baseEmbeds}} */
 	const embeds = { english: baseEmbeds };
