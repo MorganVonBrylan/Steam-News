@@ -176,7 +176,7 @@ export async function exists(appid)
 }
 
 
-const BULK_LIMIT = 230;
+const PRICE_BULK_LIMIT = 230;
 /**
  * Queries prices for one or more apps.
  * @param {number|number[]} appids The app id(s)
@@ -189,8 +189,8 @@ export async function queryPrices(appids, cc = "US")
 	if(appids instanceof Array)
 	{
 		const groups = [];
-		for(let i = 0 ; i < appids.length ; i += BULK_LIMIT)
-			groups.push(appids.slice(i, i + BULK_LIMIT).join(","));
+		for(let i = 0 ; i < appids.length ; i += PRICE_BULK_LIMIT)
+			groups.push(appids.slice(i, i + PRICE_BULK_LIMIT).join(","));
 		appids = groups;
 	}
 	else
