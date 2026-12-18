@@ -346,6 +346,10 @@ export async function checkForNews(range, reschedule = false)
 }
 
 
+function sleep(ms) {
+	return new Promise(res => setTimeout(res, ms));
+}
+
 /**
  * Triggers all price watchers.
  * @param {boolean} reschedule Whether to schedule the next check.
@@ -389,6 +393,7 @@ export async function checkPrices(reschedule = false)
 
 	for(const [cc, appsForThisCC] of newPricesByCC)
 	{
+		await sleep(500);
 		const appDetails = await queryPrices([...appsForThisCC.keys()], cc);
 		for(const [appid, price] of Object.entries(appDetails))
 		{
