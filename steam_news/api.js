@@ -176,7 +176,7 @@ export async function exists(appid)
 }
 
 
-const BULK_LIMIT = 250;
+const BULK_LIMIT = 230;
 /**
  * Queries prices for one or more apps.
  * @param {number|number[]} appids The app id(s)
